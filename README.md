@@ -22,14 +22,14 @@ The solution follows a Lakehouse architecture pattern:
 
 ```mermaid
 graph LR
-    A[Raw Data (CSV)] -->|Ingest| B[ADLS Gen2 (Bronze)]
-    B -->|Clean & Standardize| C[Databricks (Silver)]
-    C -->|Aggregate & Enrich| D[Databricks (Gold)]
-    D -->|Serve| E[Synapse Analytics (Serverless SQL)]
-    E -->|Visualize| F[Power BI Dashboard]
+    A["Raw Data (CSV)"] -->|Ingest| B["ADLS Gen2 (Bronze)"]
+    B -->|"Clean & Standardize"| C["Databricks (Silver)"]
+    C -->|"Aggregate & Enrich"| D["Databricks (Gold)"]
+    D -->|Serve| E["Synapse Analytics (Serverless SQL)"]
+    E -->|Visualize| F["Power BI Dashboard"]
     
     subgraph Orchestration
-    G[Azure Data Factory] -->|Trigger| C
+    G["Azure Data Factory"] -->|Trigger| C
     G -->|Trigger| D
     end
 ```
