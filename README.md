@@ -74,9 +74,13 @@ terraform apply
 ```
 
 ### 2. Data Pipeline
-1.  Upload `athlete_events.csv` and `noc_regions.csv` to the `raw` container in ADLS.
-2.  Trigger the `pipeline_olympic_etl` in Azure Data Factory.
-3.  Monitor the run in ADF Monitor.
+1.  **Configuration**:
+    *   Open `notebooks/1_ingest_bronze.py`, `notebooks/2_transform_silver.py`, and `notebooks/3_aggregate_gold.py`.
+    *   Find the line: `spark.conf.set("fs.azure.account.key...", "<YOUR_ACCESS_KEY>")`.
+    *   Replace `<YOUR_ACCESS_KEY>` with your actual Azure Storage Account Key.
+2.  Upload `athlete_events.csv` and `noc_regions.csv` to the `raw` container in ADLS.
+3.  Trigger the `pipeline_olympic_etl` in Azure Data Factory.
+4.  Monitor the run in ADF Monitor.
 
 ### 3. Database Setup
 Run the SQL script in Synapse Studio to create the External Tables:
