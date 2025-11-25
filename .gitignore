@@ -1,0 +1,26 @@
+# Data
+data/
+*.csv
+*.parquet
+
+# Azure / Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+
+# Python / Databricks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Power BI (Optional - uncomment to exclude large binary files)
+# *.pbix
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
